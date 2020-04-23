@@ -25,4 +25,6 @@ Dodawanie, usuwanie oraz modyfikacja oddziałów biblioteki
 W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. Każda biblioteka będzie posiadała wyszukiwarkę książek po ich nazwie bądź autorze. Stworzona zostanie lista książek wraz z opcją jej sortowania. Każdy użytkownik będzie posiadał historię wypożyczonych książek, będzie mógł dodać recenzję wypożyczonych przez siebie książek oraz ocenić je. Biblioteki będa podzielone na oddziały.
 # ERD
 ![ERD image](https://github.com/WhiteRaidho/LibraryCMS/blob/master/Docs/ERD.png)
+# API (endpoint'y)
+
 	
