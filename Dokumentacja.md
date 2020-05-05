@@ -30,6 +30,5 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 * /swagger
 * /swagger/v1/swagger.json	
 ## Users
-* /api/users/me
-Pobiera dane dla zalogowanego użytkownika
+* /api/users/me - Pobiera dane dla zalogowanego użytkownika
 `{"userId":"id","userName":"userName","email":"email@email.com","firstName":"firstName","lastName":"lastName"}`
