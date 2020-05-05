@@ -29,3 +29,6 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ## Swagger
 * /swagger
 * /swagger/v1/swagger.json	
+## Users
+* /api/users/me
+    Pobiera dane dla zalogowanego użytkownika
