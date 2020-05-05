@@ -26,5 +26,6 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 # ERD
 ![ERD image](https://github.com/WhiteRaidho/LibraryCMS/blob/master/Docs/ERD.png)
 # API (endpoint'y)
-
-	
+## Swagger
+* /swagger
+* /swagger/v1/swagger.json	
