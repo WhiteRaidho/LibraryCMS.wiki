@@ -27,17 +27,20 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ![ERD image](https://github.com/WhiteRaidho/LibraryCMS/blob/develop/Docs/ERD.png)
 # API (endpoint'y)
 ## Swagger
-* `/swagger`
-* `/swagger/v1/swagger.json`	
+* GET `/swagger`
+* GET `/swagger/v1/swagger.json`	
 ## Users
-* `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
-`{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
+* GET `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
+Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
+* POST `/api/users/authenticate` - Próba uwierzytelnienia użytkownika  
+Request: `{ "Username": "string", "Password": "string"}`  
+Response: `{ "userId": "string", "userName": "string", "email": "string", "firstName": "string", "lastName": "string", "token": "string"}`
 ## Books
-* `/api/books` - Pobiera wszystkie dostępne książki  
-`[{ "Title": "string", "AuthorFullName": "string"}]`
-* `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
-`[{ "Title": "string", "AuthorFullName": "string"}]`
-* `/api/books/{authorName}` - Pobiera książki wybranego autora  
-`[{ "Title": "string", "AuthorFullName": "string"}]`
-* `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
-`{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
+* GET `/api/books` - Pobiera wszystkie dostępne książki  
+Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
+* GET `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
+Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
+* GET `/api/books/{authorName}` - Pobiera książki wybranego autora  
+Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
+* GET `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
+Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
