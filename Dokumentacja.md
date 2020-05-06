@@ -34,4 +34,5 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 `{"userId":"id","userName":"userName","email":"email@email.com","firstName":"firstName","lastName":"lastName"}`
 ## Books
 * /api/books - Pobiera wszystkie dostępne książki
+`[{"bookId": id, "title": "Book Title", "authorFullName": "John Smith"}]`
 * /api/{library_id}/books - Pobiera dostępne książki dla podanej biblioteki 
