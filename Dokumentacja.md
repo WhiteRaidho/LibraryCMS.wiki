@@ -32,3 +32,6 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ## Users
 * /api/users/me - Pobiera dane dla zalogowanego użytkownika
 `{"userId":"id","userName":"userName","email":"email@email.com","firstName":"firstName","lastName":"lastName"}`
+## Books
+* /api/books - Pobiera wszystkie dostępne książki
+* /api/{library_id}/books - Pobiera dostępne książki dla podanej biblioteki 
