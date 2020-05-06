@@ -27,15 +27,17 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ![ERD image](https://github.com/WhiteRaidho/LibraryCMS/blob/develop/Docs/ERD.png)
 # API (endpoint'y)
 ## Swagger
-* /swagger
-* /swagger/v1/swagger.json	
+* `/swagger`
+* `/swagger/v1/swagger.json`	
 ## Users
-* /api/users/me - Pobiera dane dla zalogowanego użytkownika  
+* `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
 `{"userId":"id","userName":"userName","email":"email@email.com","firstName":"firstName","lastName":"lastName"}`
 ## Books
-* /api/books - Pobiera wszystkie dostępne książki  
+* `/api/books` - Pobiera wszystkie dostępne książki  
 `[{"title": "Book Title", "authorFullName": "John Smith"}]`
-* /api/{library_id}/books - Pobiera dostępne książki dla podanej biblioteki  
+* `/api/{library_id}/books` - Pobiera dostępne książki dla podanej biblioteki  
 `[{"title": "Book Title", "authorFullName": "John Smith"}]`
-* /api/books/{author_name} - Pobiera książki wybranego autora
-* /api/books/{author_name}/{book_name} - Pobiera podaną książkę
+* `/api/books/{author_name}` - Pobiera książki wybranego autora  
+`TODO`
+* `/api/books/{author_name}/{book_name}` - Pobiera podaną książkę  
+`TODO`
