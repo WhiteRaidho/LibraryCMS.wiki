@@ -31,13 +31,13 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 * `/swagger/v1/swagger.json`	
 ## Users
 * `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
-`{"userId":"id","userName":"userName","email":"email@email.com","firstName":"firstName","lastName":"lastName"}`
+`{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
 ## Books
 * `/api/books` - Pobiera wszystkie dostępne książki  
-`[{"title": "Book Title", "authorFullName": "John Smith"}]`
+`[{ "Title": "string", "AuthorFullName": "string"}]`
 * `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
-`[{"title": "Book Title", "authorFullName": "John Smith"}]`
+`[{ "Title": "string", "AuthorFullName": "string"}]`
 * `/api/books/{authorName}` - Pobiera książki wybranego autora  
-`TODO`
+`[{ "Title": "string", "AuthorFullName": "string"}]`
 * `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
-`TODO`
+`{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
