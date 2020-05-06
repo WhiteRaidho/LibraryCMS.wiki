@@ -35,9 +35,9 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ## Books
 * `/api/books` - Pobiera wszystkie dostępne książki  
 `[{"title": "Book Title", "authorFullName": "John Smith"}]`
-* `/api/{library_id}/books` - Pobiera dostępne książki dla podanej biblioteki  
+* `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
 `[{"title": "Book Title", "authorFullName": "John Smith"}]`
-* `/api/books/{author_name}` - Pobiera książki wybranego autora  
+* `/api/books/{authorName}` - Pobiera książki wybranego autora  
 `TODO`
-* `/api/books/{author_name}/{book_title}` - Pobiera podaną książkę  
+* `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
 `TODO`
