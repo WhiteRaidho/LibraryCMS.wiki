@@ -34,7 +34,7 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
 * POST `/api/users/authenticate` - Próba uwierzytelnienia użytkownika  
 Request: `{ "Username": "string", "Password": "string"}`  
-Response: `{ "userId": "string", "userName": "string", "email": "string", "firstName": "string", "lastName": "string", "token": "string"}`
+Response: `{ "token": "string", "refresh": "string", "expires": "string"}`
 ## Books
 * GET `/api/books` - Pobiera wszystkie dostępne książki  
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
