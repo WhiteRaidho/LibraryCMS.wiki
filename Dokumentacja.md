@@ -32,6 +32,8 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ## Users
 * GET `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
 Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
+* GET `/api/users/authenticate/refresh` - Odświeżenie tokenu  
+Response: `{"token": "string", "refresh": "string", "expires": "string"}`
 * POST `/api/users/authenticate` - Próba uwierzytelnienia użytkownika  
 Request: `{ "Username": "string", "Password": "string"}`  
 Response: `{ "token": "string", "refresh": "string", "expires": "string"}`
