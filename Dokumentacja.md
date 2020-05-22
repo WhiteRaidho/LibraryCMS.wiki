@@ -46,6 +46,6 @@ Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
 * GET `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
-##Libraries
+## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
