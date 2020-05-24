@@ -2,7 +2,7 @@
 
 # Widoki
 ## Login
-Ścieżka: `/login`
-TODO obrazek z widoku
+Ścieżka: `/login`  
+TODO obrazek z widoku  
 Widok ten służy do zalogowania się przez użytkownika.
 
