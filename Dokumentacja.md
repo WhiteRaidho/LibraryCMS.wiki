@@ -42,9 +42,9 @@ Response: `{ "token": "string", "refresh": "string", "expires": "string"}`
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
 * GET `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
-* GET `/api/books/{authorName}` - Pobiera książki wybranego autora  
+* GET `/api/books/{authorFullName}` - Pobiera książki wybranego autora  
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
-* GET `/api/books/{authorName}/{bookTitle}` - Pobiera podaną książkę  
+* GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek
