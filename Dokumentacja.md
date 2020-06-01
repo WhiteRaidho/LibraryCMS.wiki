@@ -49,3 +49,11 @@ Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "stri
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
+## Reviews
+* GET `/api/reviews/{id}` - Pobiera recenzję
+Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+* POST `/api/reviews` - Tworzy recenzję
+Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+##Borrows
+* GET `/api/borrows/{id}` - Pobiera recenzję
+Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`
