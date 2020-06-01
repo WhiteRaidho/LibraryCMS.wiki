@@ -29,6 +29,7 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 ## Swagger
 * GET `/swagger`
 * GET `/swagger/v1/swagger.json`	
+
 ## Users
 * GET `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
 Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
@@ -36,25 +37,31 @@ Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstN
 Response: `{"token": "string", "refresh": "string", "expires": "string"}`
 * POST `/api/users/authenticate` - Próba uwierzytelnienia użytkownika  
 Request: `{ "Username": "string", "Password": "string"}`  
-Response: `{ "token": "string", "refresh": "string", "expires": "string"}`
+Response: `{ "token": "string", "refresh": "string", "expires": "string"}`  
+* POST `​/api​/users​/authenticate​/recover` - Odzyskiwanie tokenu  
+Request: `{ "Token": "string"}`  
+Response: `{"token": "string", "refresh": "string", "expires": "string"}`
+* POST `/api/users` - Rejestracja użytkownika  
+Request: `{ "UserName": "string", "Email": "string", "Password": "string", "FirstName": "string", "LastName": "string"}`  
+Response: `TODO`
+
 ## Books
-* GET `/api/books` - Pobiera wszystkie dostępne książki  
-Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
-* GET `/api/{libraryId}/books` - Pobiera dostępne książki dla podanej biblioteki  
-Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
-* GET `/api/books/{authorFullName}` - Pobiera książki wybranego autora  
-Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
+* GET `/api/books?search=string&author=string&lib=number` - Pobiera książki spełniające podane parametry  
+Response: `[{ "Title": "string", "AuthorFullName": "string"}]`  
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
+
 ## Libraries
-* GET `/api/libraries` - Wyświetla listę bibliotek
+* GET `/api/libraries` - Wyświetla listę bibliotek  
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
+
 ## Reviews
 * GET `/api/reviews/{id}` - Pobiera recenzję  
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
 * POST `/api/reviews` - Tworzy recenzję  
 Request: `TODO`  
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+
 ## Borrows
 * GET `/api/borrows/{id}` - Pobiera recenzję  
 Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`
