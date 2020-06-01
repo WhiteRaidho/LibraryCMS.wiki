@@ -54,6 +54,6 @@ Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationS
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
 * POST `/api/reviews` - Tworzy recenzję
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
-##Borrows
+## Borrows
 * GET `/api/borrows/{id}` - Pobiera recenzję
 Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`
