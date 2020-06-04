@@ -54,6 +54,8 @@ Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "stri
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
+* GET `/api/libraries/{id}` - Pobiera dane biblioteki  
+Response `{ "LibraryID": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}`
 
 ## Reviews
 * GET `/api/reviews/{id}` - Pobiera recenzję  
