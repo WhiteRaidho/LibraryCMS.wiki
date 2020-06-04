@@ -59,7 +59,9 @@ Response `{ "LibraryID": 0, "Name": "string", "LocationName": "string", "Locatio
 
 ## Reviews
 * GET `/api/reviews/{id}` - Pobiera recenzję  
-Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+Response: `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+* GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera recenzję dla książki  
+Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
 * POST `/api/reviews` - Tworzy recenzję  
 Request: `TODO`  
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
