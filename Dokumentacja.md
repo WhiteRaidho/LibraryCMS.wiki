@@ -94,3 +94,16 @@ Response: `{"locationId": "number", "name": "string", "zipCode": "string", "stre
 Request: `{"locationId": "number"}`  
 * DELETE `/api/location/{locationId}` - Usuwa lokacje  
 Request: `{"locationId": "number"}`  
+* POST `/api/location` - Tworzenie lokacji  
+Request: `{"locationId": "number", "name": "string", "zipCode": "string", "street": "string"}`  
+
+## Roles  
+* GET `/api/roles/{roleId}` - zwraca role o podanym id  
+Request: `{"roleId": "number"}`  
+Response: `{"roleId": "number", "userId": "string", "libraryId": "number", "userRole": "number"}`  
+* PUT `/api/roles/{roleId}` - edycja roli  
+Request: `{"roleId": "number"}`  
+* DELETE `/api/roles/{roleId}` - usuwa role  
+Request: `{"roleId": "number"}`  
+* POST `/api/roles` - tworzenie roli  
+Request: `{"roleId": "number", "UserId": "string", "libraryId": "number", "UserRole": "number"}`  
