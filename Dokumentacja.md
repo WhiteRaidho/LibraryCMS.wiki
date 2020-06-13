@@ -62,8 +62,14 @@ Request: `{bookId}: "number"`
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
-* GET `/api/libraries/{id}` - Pobiera dane biblioteki  
-Response `{ "LibraryID": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}`
+* GET `/api/libraries/{libraryId}` - Pobiera dane biblioteki  
+Response `{ "LibraryID": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}`  
+* POST `/api/libraries` - Tworzy bibliotekę  
+Response: `{"LibraryId": "number", "Name": "string", "LocationId": "number"}`  
+* PUT `/api/libraries/{libraryId}` - Edytowanie biblioteki  
+Response: `{"LibraryId": "number", "Name": "string", "LocationId": "number"}`  
+* DELETE: `/api/libraries/{libraryId}` - Usuwa bibliotekę  
+Request: `{"libraryId": "number"}`
 
 ## Reviews
 * GET `/api/reviews/{id}` - Pobiera recenzję  
@@ -75,4 +81,16 @@ Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "
 
 ## Borrows
 * GET `/api/borrows/{id}` - Pobiera recenzję  
-Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`
+Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`  
+
+## Location  
+* GET `/api/location/{locationId}/location` - Zwraca lokację o podanym id  
+Request: `{"locationId": "number"}`  
+Response: `{"name": "string", "zipCode": "string", "street": "string"}`  
+* GET `/api/location/{locationId}` - Zwraca lokacje o podanym id  
+Request: `{"locationId": "number"}`  
+Response: `{"locationId": "number", "name": "string", "zipCode": "string", "street": "string"}`  
+* PUT `/api/location/{locationId}` - Edycja lokacji  
+Request: `{"locationId": "number"}`  
+* DELETE `/api/location/{locationId}` - Usuwa lokacje  
+Request: `{"locationId": "number"}`  
