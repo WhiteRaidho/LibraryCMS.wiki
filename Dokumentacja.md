@@ -51,7 +51,11 @@ Response: `[{ "Title": "string", "AuthorFullName": "string"}]`
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
 * POST `/api/books` - Pozwala utworzyć książkę  
-Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`
+Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+* GET `/api/books/{bookId}` - Pozwala wyszukać książkę po jej id  
+Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+* PUT `/api/{bookId}` - Pozwala edytować książkę  
+Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`
 
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
@@ -65,7 +69,6 @@ Response: `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": 
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera recenzję dla książki  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
 * POST `/api/reviews` - Tworzy recenzję  
-Request: `TODO`  
 Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
 
 ## Borrows
