@@ -54,8 +54,10 @@ Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "stri
 Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
 * GET `/api/books/{bookId}` - Pozwala wyszukać książkę po jej id  
 Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
-* PUT `/api/{bookId}` - Pozwala edytować książkę  
-Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`
+* PUT `/api/books/{bookId}` - Pozwala edytować książkę  
+Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+* DELETE `/api/books/{bookId}` - Usuwa książkę  
+Request: `{bookId}: "number"`
 
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
