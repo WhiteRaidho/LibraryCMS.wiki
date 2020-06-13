@@ -50,6 +50,8 @@ Response: `TODO`
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`  
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
+* POST `/api/books` - Pozwala utworzyć książkę
+Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`
 
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
