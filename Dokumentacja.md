@@ -32,78 +32,120 @@ W projekcie planowane jest dodanie panelu administratora i panelu użytkownika. 
 
 ## Users
 * GET `/api/users/me` - Pobiera dane dla zalogowanego użytkownika  
-Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string"}`
+Response: `{"UserId": "string", "UserName": "string", "Email": "string", "FirstName": "string", "LastName": "string", "IsAdmin": true, "IsLibrarian": true}`
+
 * GET `/api/users/authenticate/refresh` - Odświeżenie tokenu  
 Response: `{"token": "string", "refresh": "string", "expires": "string"}`
+
+* GET `/api/users/profileView` - Pobiera dodatkowe dane o użytkowniku  
+Response: `{"BooksCount": 0,"AvgRatings": 0}`
+
 * POST `/api/users/authenticate` - Próba uwierzytelnienia użytkownika  
 Request: `{ "Username": "string", "Password": "string"}`  
 Response: `{ "token": "string", "refresh": "string", "expires": "string"}`  
+
 * POST `​/api​/users​/authenticate​/recover` - Odzyskiwanie tokenu  
 Request: `{ "Token": "string"}`  
 Response: `{"token": "string", "refresh": "string", "expires": "string"}`
+
 * POST `/api/users` - Rejestracja użytkownika  
-Request: `{ "UserName": "string", "Email": "string", "Password": "string", "FirstName": "string", "LastName": "string"}`  
-Response: `TODO`
+Request: `{ "UserName": "string", "Email": "string", "Password": "string", "FirstName": "string", "LastName": "string"}`
 
 ## Books
 * GET `/api/books?search=string&author=string&lib=number` - Pobiera książki spełniające podane parametry  
 Response: `[{ "Title": "string", "AuthorFullName": "string"}]`  
+
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera podaną książkę  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
-* POST `/api/books` - Pozwala utworzyć książkę  
-Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+
 * GET `/api/books/{bookId}` - Pozwala wyszukać książkę po jej id  
 Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+
+* GET `/api/avalibleBooks?search=string&autho=string` - Zwraca listę dostępnych (nie wypożyczonych) książek  
+Response: `[{"BookId": 0, "Title": "string", "AuthorFullName": "string"}]`
+
+* POST `/api/books` - Pozwala utworzyć książkę  
+Request: `{"Title": "string", "Description": "string", "AuthorName": "string", "AuthorSurname": "string", "BookCopies": [{"BookId": 0, "Library": {"LibraryId": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}}]}`  
+Response `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+
 * PUT `/api/books/{bookId}` - Pozwala edytować książkę  
+Request: `{"Title": "string", "Description": "string", "AuthorName": "string", "AuthorSurname": "string", "BookCopies": [{"BookId": 0, "Library": {"LibraryId": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}}]}`  
 Response: `{"BookId": "number", "Title": "string", "AuthorName": "string", "AuthorSurname": "string", "LibraryId": "number", "Description": "string"}`  
+
 * DELETE `/api/books/{bookId}` - Usuwa książkę  
-Request: `{bookId}: "number"`
 
 ## Libraries
 * GET `/api/libraries` - Wyświetla listę bibliotek  
 Response `"Id": "number", "Name": "string", "LocationName": "string", "LocationStreet": "string"`
+
 * GET `/api/libraries/{libraryId}` - Pobiera dane biblioteki  
 Response `{ "LibraryID": 0, "Name": "string", "LocationName": "string", "LocationStreet": "string"}`  
+
 * POST `/api/libraries` - Tworzy bibliotekę  
+Request: `{"LibraryId": 0, "Name": "string", "LocationId": 0}`  
 Response: `{"LibraryId": "number", "Name": "string", "LocationId": "number"}`  
+
 * PUT `/api/libraries/{libraryId}` - Edytowanie biblioteki  
+Request: `{"LibraryId": 0, "Name": "string", "LocationId": 0}`  
 Response: `{"LibraryId": "number", "Name": "string", "LocationId": "number"}`  
+
 * DELETE: `/api/libraries/{libraryId}` - Usuwa bibliotekę  
 Request: `{"libraryId": "number"}`
 
 ## Reviews
 * GET `/api/reviews/{id}` - Pobiera recenzję  
-Response: `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+Response: `{"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"}`
+
 * GET `/api/books/{authorFullName}/{bookTitle}` - Pobiera recenzję dla książki  
 Response: `{ "Title": "string", "Description": "string", "AuthorFullName": "string"}`
+
+* GET `/api/reviews/{authorFullName}/{bookTitle}/check` - Sprawdza czy użytkownik może dodać recenzję do książki
+Response: `true`
+
 * POST `/api/reviews` - Tworzy recenzję  
-Response `"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"`
+Request: `{"Id": 0, "Rate": 0, "Description": "string"}`
+Response `{"Id": "number", "Rate": "number", "Desctiption": "string", "UserId": "string", "BookId": "number"}`
 
 ## Borrows
 * GET `/api/borrows/{id}` - Pobiera recenzję  
 Response `"BorrowId": "number", "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": "number", "BorrowTime": "DateTime", "ReturnTime": "Datetime", "Status": "number"`  
 
+* GET `/api/borrows?search=string` - Pobiera listę wypożyczeń  
+Response: `{"BorrowId": 0, "Title": "string", "AuthorFullName": "string", "FirstName": "string", "LastName": "string"}`
+
+* POST `/api/borrows` - Tworzy wypożyczenie  
+Request: `{"BorrowId": 0, "LibrarianUserId": "string", "ReturnLibrarianUserId": "string", "UserId": "string", "BookId": 0, "BorrowTime": "2020-06-18T09:16:08.701Z", "ReturnTime": "2020-06-18T09:16:08.701Z", "Status": 0}`  
+
+* PUT `/api/borrows/{borrowId}` - Zwracanie książki  
+
 ## Location  
 * GET `/api/location/{locationId}/location` - Zwraca lokację o podanym id  
 Request: `{"locationId": "number"}`  
 Response: `{"name": "string", "zipCode": "string", "street": "string"}`  
+
 * GET `/api/location/{locationId}` - Zwraca lokacje o podanym id  
 Request: `{"locationId": "number"}`  
 Response: `{"locationId": "number", "name": "string", "zipCode": "string", "street": "string"}`  
+
 * PUT `/api/location/{locationId}` - Edycja lokacji  
-Request: `{"locationId": "number"}`  
+Request: `{"LocationId": 0, "Name": "string", "ZipCode": "string", "Street": "string"}`  
+
 * DELETE `/api/location/{locationId}` - Usuwa lokacje  
-Request: `{"locationId": "number"}`  
+
 * POST `/api/location` - Tworzenie lokacji  
-Request: `{"locationId": "number", "name": "string", "zipCode": "string", "street": "string"}`  
+Request: `{"LocationId": 0, "Name": "string", "ZipCode": "string", "Street": "string"}`  
 
 ## Roles  
-* GET `/api/roles/{roleId}` - zwraca role o podanym id  
-Request: `{"roleId": "number"}`  
-Response: `{"roleId": "number", "userId": "string", "libraryId": "number", "userRole": "number"}`  
+* GET `/api/roles` - Pobiera listę ról
+Response: `[{"RoleId": 0, "Username": "string", "libraryName": "string", "UserRole": 0}]`
+
+* GET `/api/roles/{roleId}` - zwraca role o podanym id 
+Response: `{"RoleId": 0, "UserId": "string", "LibraryId": 0, "UserRole": 0}`  
+
 * PUT `/api/roles/{roleId}` - edycja roli  
-Request: `{"roleId": "number"}`  
+Request: `{"RoleId": 0, "UserId": "string", "LibraryId": 0, "UserRole": 0}`  
+
 * DELETE `/api/roles/{roleId}` - usuwa role  
-Request: `{"roleId": "number"}`  
+
 * POST `/api/roles` - tworzenie roli  
-Request: `{"roleId": "number", "UserId": "string", "libraryId": "number", "UserRole": "number"}`  
+Request: `{"RoleId": 0, "UserId": "string", "LibraryId": 0, "UserRole": 0}`  
